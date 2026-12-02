@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MessageCircle, Clock, MapPin, Star, Fish } from "lucide-react";
 import { WHATSAPP_LINK, SITE_NAME } from "@/lib/constants";
+import FishingBookerWidget from "@/components/FishingBookerWidget";
 
 const exploreLinks = [
   { href: "/", label: "Home" },
@@ -115,6 +116,13 @@ export default function Footer() {
             </div>
             <p className="mt-4 text-xs text-slate-500">Free cancellation up to 30 days before your trip.</p>
           </div>
+        </div>
+
+        <div className="mt-12 rounded-2xl bg-white p-6">
+          <p className="text-center text-xs font-semibold uppercase tracking-wide text-slate-500 mb-4">
+            Recommended by FishingBooker
+          </p>
+          <FishingBookerWidget uniqueId={701} />
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">

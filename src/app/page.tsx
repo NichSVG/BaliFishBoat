@@ -6,6 +6,7 @@ import TripCard from "@/components/TripCard";
 import ReviewBadges from "@/components/ReviewBadges";
 import RatingSummary from "@/components/RatingSummary";
 import Testimonials from "@/components/Testimonials";
+import FishingBookerWidget from "@/components/FishingBookerWidget";
 import FAQAccordion from "@/components/FAQAccordion";
 import LocationMap from "@/components/LocationMap";
 import HomepagePics from "@/components/HomepagePics";
@@ -201,6 +202,18 @@ export default async function HomePage() {
           </Reveal>
 
           {testimonials.length > 0 && <Testimonials testimonials={testimonials} />}
+
+          {/* Recommended by FishingBooker */}
+          <Reveal>
+            <div className="mt-12 rounded-2xl border border-slate-100 bg-white p-6 shadow-card">
+              <SectionHeader
+                eyebrow="Recommended"
+                title="Recommended by FishingBooker"
+                align="center"
+              />
+              <FishingBookerWidget />
+            </div>
+          </Reveal>
         </div>
       </section>
 

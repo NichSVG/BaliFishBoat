@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx scripts/import-charter-data.ts",
+    "seed-content": "tsx scripts/seed-content.ts",
     "patch-pricing": "tsx scripts/patch-pricing.ts"
   },
   "dependencies": {

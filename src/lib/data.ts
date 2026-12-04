@@ -125,15 +125,15 @@ export function getReviewThemes(): ReviewThemes {
 
 // ─── Species ────────────────────────────────────────────────
 const speciesListQuery = `*[_type == "species"] | order(order asc){
-  name, slug, summary, bestSeason, difficulty, _updatedAt,
+  name, "slug": slug.current, summary, bestSeason, difficulty, _updatedAt,
   image{ asset->{url}, alt }
 }`;
 
 const speciesBySlugQuery = `*[_type == "species" && slug.current == $slug][0]{
-  _id, name, slug, metaDescription, scientificName, summary, body,
+  _id, name, "slug": slug.current, metaDescription, scientificName, summary, body,
   bestSeason, whereFound, bestBait, techniques, averageSize, recordSize,
   difficulty, eatingQuality, image{ asset->{url}, alt },
-  relatedSpecies[]->{ name, slug },
+  relatedSpecies[]->{ name, "slug": slug.current },
   order
 }`;
 
@@ -147,15 +147,15 @@ export async function getSpeciesBySlug(slug: string): Promise<Species | null> {
 
 // ─── Techniques ─────────────────────────────────────────────
 const techniqueListQuery = `*[_type == "technique"] | order(order asc){
-  name, slug, summary, skillLevel, bestFor, _updatedAt,
+  name, "slug": slug.current, summary, skillLevel, bestFor, _updatedAt,
   image{ asset->{url}, alt }
 }`;
 
 const techniqueBySlugQuery = `*[_type == "technique" && slug.current == $slug][0]{
-  _id, name, slug, metaDescription, summary, body,
+  _id, name, "slug": slug.current, metaDescription, summary, body,
   bestFor, skillLevel, equipmentNeeded, bestSeason,
   image{ asset->{url}, alt },
-  relatedSpecies[]->{ name, slug },
+  relatedSpecies[]->{ name, "slug": slug.current },
   order
 }`;
 
@@ -169,14 +169,14 @@ export async function getTechniqueBySlug(slug: string): Promise<Technique | null
 
 // ─── Locations ──────────────────────────────────────────────
 const locationListQuery = `*[_type == "fishingLocation"] | order(order asc){
-  name, slug, summary, region, bestSeason, _updatedAt,
+  name, "slug": slug.current, summary, region, bestSeason, _updatedAt,
   image{ asset->{url}, alt }
 }`;
 
 const locationBySlugQuery = `*[_type == "fishingLocation" && slug.current == $slug][0]{
-  _id, name, slug, metaDescription, summary, body,
+  _id, name, "slug": slug.current, metaDescription, summary, body,
   region, distanceFromHarbor, bestSeason, waterDepth, boatAccess,
-  bestSpecies[]->{ name, slug },
+  bestSpecies[]->{ name, "slug": slug.current },
   image{ asset->{url}, alt },
   mapUrl, order
 }`;
@@ -191,12 +191,12 @@ export async function getLocationBySlug(slug: string): Promise<FishingLocation |
 
 // ─── Fishing Reports ────────────────────────────────────────
 const fishingReportListQuery = `*[_type == "fishingReport" && status == "published"] | order(reportDate desc){
-  title, slug, reportDate, tripType, highlights,
+  title, "slug": slug.current, reportDate, tripType, highlights,
   catches[]{ species, count }
 }`;
 
 const fishingReportBySlugQuery = `*[_type == "fishingReport" && slug.current == $slug && status == "published"][0]{
-  _id, title, slug, metaDescription, reportDate, tripType, body,
+  _id, title, "slug": slug.current, metaDescription, reportDate, tripType, body,
   catches[]{ species, count, weight, technique },
   weather, waterConditions, waterTemp, guestCount, highlights,
   photos[]{ asset->{url}, alt }

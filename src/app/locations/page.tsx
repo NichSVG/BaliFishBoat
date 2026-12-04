@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { getLocationList } from "@/lib/data";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
@@ -16,11 +16,13 @@ export const metadata: Metadata = {
     "Discover the best fishing locations around Bali — Serangan, Nusa Penida, Uluwatu, Sanur, and more. Water depth, species, and access info.",
   alternates: { canonical: "/locations" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Fishing Locations in Bali",
     description: "Discover the best fishing locations around Bali.",
     url: `${SITE_URL}/locations`,
   },
   twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
     card: "summary_large_image",
     title: "Fishing Locations in Bali",
     description: "Discover the best fishing locations around Bali.",

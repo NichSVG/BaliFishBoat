@@ -4,11 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, MapPin, Calendar, Ruler, Ship } from "lucide-react";
 import { getTechniqueBySlug, getTechniqueList } from "@/lib/data";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
+import TripCta from "@/components/TripCta";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,6 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const tech = await getTechniqueBySlug(slug);
   if (!tech) return { title: "Technique Not Found" };
+  const ogImage = tech.image?.asset?.url
+    ? { url: tech.image.asset.url, width: 1200, height: 630, alt: tech.image.alt || tech.name }
+    : DEFAULT_OG_IMAGE;
   return {
     title: `${tech.name} Fishing in Bali — Complete Guide`,
     description: tech.metaDescription || `Learn how to use ${tech.name} fishing technique in Bali. Best for ${tech.bestFor || "various species"}.`,
@@ -32,13 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: tech.metaDescription || tech.summary || "",
       url: `${SITE_URL}/techniques/${slug}`,
       type: "article",
-      images: tech.image?.asset?.url ? [{ url: tech.image.asset.url, width: 800, height: 600, alt: tech.image.alt || tech.name }] : [],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: `${tech.name} Fishing in Bali`,
       description: tech.metaDescription || tech.summary || "",
-      images: tech.image?.asset?.url ? [tech.image.asset.url] : [],
+      images: [ogImage.url],
     },
   };
 }
@@ -91,6 +95,25 @@ export default async function TechniqueDetailPage({ params }: Props) {
           )}
 
           {tech.body && <MarkdownRenderer content={tech.body} />}
+
+          {tech.relatedSpecies && tech.relatedSpecies.length > 0 && (
+            <div className="mt-10">
+              <h2 className="font-display text-xl text-primary-950 mb-4">Species You&apos;ll Target</h2>
+              <div className="flex flex-wrap gap-2">
+                {tech.relatedSpecies.map((r) => (
+                  <Link
+                    key={r.slug}
+                    href={`/species/${r.slug}`}
+                    className="rounded-full bg-white border border-slate-100 shadow-card px-3.5 py-1.5 text-sm font-medium text-primary-950 hover:border-primary-300 transition-colors"
+                  >
+                    {r.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <TripCta title={`Try ${tech.name} Fishing in Bali`} />
         </div>
 
         <aside className="hidden lg:block">

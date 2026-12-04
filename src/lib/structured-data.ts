@@ -1,7 +1,56 @@
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, WHATSAPP_NUMBER } from "@/lib/constants";
+import { FISHINGBOOKER_URL } from "@/lib/ui-data";
 import type { TripPackage, BlogPost } from "@/types/charter";
 
 type JsonLdSchema = Record<string, unknown> | Record<string, unknown>[];
+
+const LOGO_URL = `${SITE_URL}/icon.svg`;
+const HERO_IMAGE = `${SITE_URL}/images/hero-bg.jpg`;
+
+/** Organization identity, reused across the site and referenced by @id. */
+export function generateOrganizationSchema() {
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    logo: {
+      "@type": "ImageObject",
+      url: LOGO_URL,
+    },
+    image: HERO_IMAGE,
+    sameAs: [FISHINGBOOKER_URL],
+  };
+
+  if (WHATSAPP_NUMBER) {
+    schema.contactPoint = [
+      {
+        "@type": "ContactPoint",
+        telephone: `+${WHATSAPP_NUMBER}`,
+        contactType: "customer service",
+        areaServed: "ID",
+        availableLanguage: ["en", "id"],
+      },
+    ];
+  }
+
+  return schema as JsonLdSchema;
+}
+
+/** WebSite entity that ties the site to the Organization. */
+export function generateWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: SITE_NAME,
+    inLanguage: "en",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  } as JsonLdSchema;
+}
 
 export function generateLocalBusinessSchema(charter?: {
   name?: string;
@@ -14,9 +63,14 @@ export function generateLocalBusinessSchema(charter?: {
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": `${SITE_URL}/#localbusiness`,
     name: charter?.name || SITE_NAME,
     description: charter?.tagline || SITE_DESCRIPTION,
     url: SITE_URL,
+    image: HERO_IMAGE,
+    logo: LOGO_URL,
+    sameAs: [FISHINGBOOKER_URL],
+    parentOrganization: { "@id": `${SITE_URL}/#organization` },
     address: {
       "@type": "PostalAddress",
       addressLocality: charter?.location?.area || "Serangan",
@@ -30,6 +84,17 @@ export function generateLocalBusinessSchema(charter?: {
     },
     areaServed: "Bali, Indonesia",
     priceRange: "$$",
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday", "Tuesday", "Wednesday", "Thursday",
+          "Friday", "Saturday", "Sunday",
+        ],
+        opens: "07:00",
+        closes: "18:00",
+      },
+    ],
   };
 
   if (charter?.ratingSnapshot?.overall && charter.ratingSnapshot.reviewCount) {
@@ -108,6 +173,7 @@ export function generateBlogPostSchema(post: BlogPost) {
     description: post.metaDescription,
     url: `${SITE_URL}/blog/${post.slug}`,
     datePublished: post.publishedAt,
+    image: post.ogImage?.asset?.url || HERO_IMAGE,
     keywords: [post.primaryKeyword, ...(post.secondaryKeywords || [])].join(", "),
     author: {
       "@type": "Organization",

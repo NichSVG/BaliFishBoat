@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Star, ShieldCheck, Clock, Award, Users, Anchor } from "lucide-react";
-import { SITE_URL, SITE_NAME } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { CREW, BOAT_SPECS } from "@/lib/ui-data";
 import { getCharter } from "@/lib/data";
 import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
@@ -13,11 +13,13 @@ export const metadata: Metadata = {
     "Meet the crew behind Bali Fishing Trips. Experienced local captains, a 36ft GT 70 yacht, and 126+ verified reviews on FishingBooker.",
   alternates: { canonical: "/about" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "About Bali Fishing Trips — Meet the Crew",
     description: "Meet the crew behind Bali Fishing Trips.",
     url: `${SITE_URL}/about`,
   },
   twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
     card: "summary_large_image",
     title: "About Bali Fishing Trips — Meet the Crew",
     description: "Meet the crew behind Bali Fishing Trips.",

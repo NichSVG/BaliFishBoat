@@ -4,11 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Anchor, Ruler, Calendar, Fish as FishIcon, ShieldCheck } from "lucide-react";
 import { getSpeciesBySlug, getSpeciesList } from "@/lib/data";
-import { SITE_URL, SITE_NAME } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
+import TripCta from "@/components/TripCta";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,6 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const sp = await getSpeciesBySlug(slug);
   if (!sp) return { title: "Species Not Found" };
+  const ogImage = sp.image?.asset?.url
+    ? { url: sp.image.asset.url, width: 1200, height: 630, alt: sp.image.alt || sp.name }
+    : DEFAULT_OG_IMAGE;
   return {
     title: `${sp.name} in Bali — Complete Fishing Guide`,
     description: sp.metaDescription || `Complete guide to fishing for ${sp.name} in Bali. Best season, techniques, bait, and where to find them.`,
@@ -32,13 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: sp.metaDescription || sp.summary || "",
       url: `${SITE_URL}/species/${slug}`,
       type: "article",
-      images: sp.image?.asset?.url ? [{ url: sp.image.asset.url, width: 800, height: 600, alt: sp.image.alt || sp.name }] : [],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: `${sp.name} in Bali — Fishing Guide`,
       description: sp.metaDescription || sp.summary || "",
-      images: sp.image?.asset?.url ? [sp.image.asset.url] : [],
+      images: [ogImage.url],
     },
   };
 }
@@ -115,6 +119,25 @@ export default async function SpeciesDetailPage({ params }: Props) {
               </div>
             </div>
           )}
+
+          {sp.relatedSpecies && sp.relatedSpecies.length > 0 && (
+            <div className="mt-10">
+              <h2 className="font-display text-xl text-primary-950 mb-4">Related Species</h2>
+              <div className="flex flex-wrap gap-2">
+                {sp.relatedSpecies.map((r) => (
+                  <Link
+                    key={r.slug}
+                    href={`/species/${r.slug}`}
+                    className="rounded-full bg-white border border-slate-100 shadow-card px-3.5 py-1.5 text-sm font-medium text-primary-950 hover:border-primary-300 transition-colors"
+                  >
+                    {r.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <TripCta title={`Fish for ${sp.name} in Bali`} />
         </div>
 
         <aside className="hidden lg:block">

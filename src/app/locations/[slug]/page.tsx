@@ -4,11 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, MapPin, Calendar, Ruler, Ship, Fish } from "lucide-react";
 import { getLocationBySlug, getLocationList } from "@/lib/data";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
+import TripCta from "@/components/TripCta";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,6 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   { const { slug } = await params;
   const loc = await getLocationBySlug(slug);
   if (!loc) return { title: "Location Not Found" };
+  const ogImage = loc.image?.asset?.url
+    ? { url: loc.image.asset.url, width: 1200, height: 630, alt: loc.image.alt || loc.name }
+    : DEFAULT_OG_IMAGE;
   return {
     title: `${loc.name} — Fishing Location in Bali`,
     description: loc.metaDescription || `Fishing guide for ${loc.name} in ${loc.region || "Bali"}. Best season, species, and how to get there.`,
@@ -32,13 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: loc.metaDescription || loc.summary || "",
       url: `${SITE_URL}/locations/${slug}`,
       type: "article",
-      images: loc.image?.asset?.url ? [{ url: loc.image.asset.url, width: 800, height: 600, alt: loc.image.alt || loc.name }] : [],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: `${loc.name} — Fishing in Bali`,
       description: loc.metaDescription || loc.summary || "",
-      images: loc.image?.asset?.url ? [loc.image.asset.url] : [],
+      images: [ogImage.url],
     },
   }; }
 }
@@ -99,6 +103,25 @@ export default async function LocationDetailPage({ params }: Props) {
           )}
 
           {loc.body && <MarkdownRenderer content={loc.body} />}
+
+          {loc.bestSpecies && loc.bestSpecies.length > 0 && (
+            <div className="mt-10">
+              <h2 className="font-display text-xl text-primary-950 mb-4">Best Species Here</h2>
+              <div className="flex flex-wrap gap-2">
+                {loc.bestSpecies.map((r) => (
+                  <Link
+                    key={r.slug}
+                    href={`/species/${r.slug}`}
+                    className="rounded-full bg-white border border-slate-100 shadow-card px-3.5 py-1.5 text-sm font-medium text-primary-950 hover:border-primary-300 transition-colors"
+                  >
+                    {r.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <TripCta title={`Fish ${loc.name} from Serangan`} />
         </div>
 
         <aside className="hidden lg:block">

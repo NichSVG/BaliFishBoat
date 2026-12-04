@@ -2,8 +2,10 @@
 
 import ReactMarkdown from "react-markdown";
 
+// Body markdown is rendered below the page's single <h1>, so any `#` headings
+// in the content are demoted to <h2> to avoid multiple H1s on one page.
 const components = {
-  h1: ({ node, ...props }: any) => <h1 className="font-display text-3xl text-primary-950 mt-10 mb-4" {...props} />,
+  h1: ({ node, ...props }: any) => <h2 className="font-display text-2xl text-primary-950 mt-10 mb-4" {...props} />,
   h2: ({ node, ...props }: any) => <h2 className="font-display text-2xl text-primary-950 mt-10 mb-4" {...props} />,
   h3: ({ node, ...props }: any) => <h3 className="font-display text-xl text-primary-950 mt-8 mb-3" {...props} />,
   p: ({ node, ...props }: any) => <p className="text-slate-700 leading-relaxed mb-4" {...props} />,

@@ -8,7 +8,12 @@ import ScrollToTop from "@/components/ScrollToTop";
 import ScrollProgress from "@/components/ScrollProgress";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { getCharter } from "@/lib/data";
-import { generateLocalBusinessSchema, generateFAQSchema } from "@/lib/structured-data";
+import {
+  generateLocalBusinessSchema,
+  generateFAQSchema,
+  generateOrganizationSchema,
+  generateWebSiteSchema,
+} from "@/lib/structured-data";
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL, WHATSAPP_NUMBER } from "@/lib/constants";
 import { FAQS } from "@/lib/constants";
 import "./globals.css";
@@ -76,11 +81,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     targetSpecies: charter.targetSpecies,
   } : undefined);
   const faqSchema = generateFAQSchema(FAQS);
+  const organizationSchema = generateOrganizationSchema();
+  const websiteSchema = generateWebSiteSchema();
 
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        <SchemaMarkup schema={[localBusinessSchema, faqSchema]} />
+        <SchemaMarkup
+          schema={[organizationSchema, websiteSchema, localBusinessSchema, faqSchema]}
+        />
       </head>
       <body className={`${inter.variable} ${fraunces.variable} font-sans antialiased bg-slate-50 text-slate-900`}>
         <a

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Calendar, Cloud, Thermometer, Users, Fish } from "lucide-react";
 import { getFishingReportBySlug, getFishingReportList } from "@/lib/data";
-import { SITE_URL, SITE_NAME } from "@/lib/constants";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
@@ -23,6 +23,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   { const { slug } = await params;
   const report = await getFishingReportBySlug(slug);
   if (!report) return { title: "Report Not Found" };
+  const ogImage = report.photos?.[0]?.asset?.url
+    ? { url: report.photos[0].asset.url, width: 1200, height: 630, alt: report.photos[0].alt || report.title }
+    : DEFAULT_OG_IMAGE;
   return {
     title: report.title,
     description: report.metaDescription || `Fishing report from ${new Date(report.reportDate).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}. ${report.highlights || ""}`.slice(0, 160),
@@ -33,13 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${SITE_URL}/fishing-reports/${slug}`,
       type: "article",
       publishedTime: report.reportDate,
-      images: report.photos?.[0]?.asset?.url ? [{ url: report.photos[0].asset.url, width: 800, height: 600, alt: report.photos[0].alt || report.title }] : [],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: report.title,
       description: report.highlights || "",
-      images: report.photos?.[0]?.asset?.url ? [report.photos[0].asset.url] : [],
+      images: [ogImage.url],
     },
   }; }
 }

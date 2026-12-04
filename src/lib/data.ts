@@ -69,7 +69,9 @@ const blogPostsQuery = `*[_type == "blogPost" && status == "published"] | order(
   title,
   metaDescription,
   primaryKeyword,
-  publishedAt
+  secondaryKeywords,
+  publishedAt,
+  ogImage{ asset->{url}, alt }
 }`;
 
 const blogPostBySlugQuery = `*[_type == "blogPost" && slug.current == $slug && status == "published"][0]{
@@ -80,7 +82,8 @@ const blogPostBySlugQuery = `*[_type == "blogPost" && slug.current == $slug && s
   secondaryKeywords,
   publishedAt,
   body,
-  internalLinks
+  internalLinks,
+  ogImage{ asset->{url}, alt }
 }`;
 
 export async function getTripPackages(): Promise<TripPackage[]> {
@@ -122,7 +125,7 @@ export function getReviewThemes(): ReviewThemes {
 
 // ─── Species ────────────────────────────────────────────────
 const speciesListQuery = `*[_type == "species"] | order(order asc){
-  name, slug, summary, bestSeason, difficulty,
+  name, slug, summary, bestSeason, difficulty, _updatedAt,
   image{ asset->{url}, alt }
 }`;
 
@@ -144,7 +147,7 @@ export async function getSpeciesBySlug(slug: string): Promise<Species | null> {
 
 // ─── Techniques ─────────────────────────────────────────────
 const techniqueListQuery = `*[_type == "technique"] | order(order asc){
-  name, slug, summary, skillLevel, bestFor,
+  name, slug, summary, skillLevel, bestFor, _updatedAt,
   image{ asset->{url}, alt }
 }`;
 
@@ -166,7 +169,7 @@ export async function getTechniqueBySlug(slug: string): Promise<Technique | null
 
 // ─── Locations ──────────────────────────────────────────────
 const locationListQuery = `*[_type == "fishingLocation"] | order(order asc){
-  name, slug, summary, region, bestSeason,
+  name, slug, summary, region, bestSeason, _updatedAt,
   image{ asset->{url}, alt }
 }`;
 

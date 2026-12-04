@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Calendar, Fish, Anchor } from "lucide-react";
 import { getFishingReportList } from "@/lib/data";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
 
@@ -14,11 +14,13 @@ export const metadata: Metadata = {
     "Latest fishing reports from Serangan, Bali. See what's biting, conditions, catches, and trip highlights.",
   alternates: { canonical: "/fishing-reports" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Fishing Reports from Bali",
     description: "Latest fishing reports from Serangan, Bali.",
     url: `${SITE_URL}/fishing-reports`,
   },
   twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
     card: "summary_large_image",
     title: "Fishing Reports from Bali",
     description: "Latest fishing reports from Serangan, Bali.",

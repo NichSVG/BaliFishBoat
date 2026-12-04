@@ -4,9 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   Clock, Sunrise, Users, Banknote, Check, Star, ShieldCheck, MessageCircle,
-  Car, Fish, ChevronRight,
+  Car, Fish, ChevronRight, BookOpen,
 } from "lucide-react";
-import { getTripPackageBySlug, getTripPackages, getCharter } from "@/lib/data";
+import { getTripPackageBySlug, getTripPackages, getCharter, getBlogPosts } from "@/lib/data";
+import { getRelatedBlogPosts } from "@/lib/related";
 import { INCLUSIONS, SITE_URL, WHATSAPP_LINK, TARGET_SPECIES, TECHNIQUES } from "@/lib/constants";
 import { TRIP_IMAGES, TRIP_IMAGE_FALLBACK } from "@/lib/ui-data";
 import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
@@ -16,6 +17,16 @@ import TripCard from "@/components/TripCard";
 import Reveal from "@/components/Reveal";
 import { generateTripProductSchema, generateBreadcrumbSchema } from "@/lib/structured-data";
 import type { TripPackage } from "@/types/charter";
+
+export const revalidate = 60;
+
+function metaDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 0 ? lastSpace : cut.length).trim()}…`;
+}
 
 export async function generateStaticParams() {
   const trips = await getTripPackages();
@@ -31,13 +42,14 @@ export async function generateMetadata({
   const trip = await getTripPackageBySlug(slug);
   if (!trip) return {};
   const image = TRIP_IMAGES[slug] ?? TRIP_IMAGE_FALLBACK;
+  const description = metaDescription(trip.description);
   return {
     title: `${trip.name} — Private Charter from Serangan`,
-    description: trip.description.slice(0, 155),
+    description,
     alternates: { canonical: `/trips/${slug}` },
     openGraph: {
       title: `${trip.name} — Bali Fishing Charter`,
-      description: trip.description.slice(0, 155),
+      description,
       url: `${SITE_URL}/trips/${slug}`,
       type: "website",
       images: [{ url: image, width: 1200, height: 750, alt: `${trip.name} — Bali fishing charter` }],
@@ -45,7 +57,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: `${trip.name} — Bali Fishing Charter`,
-      description: trip.description.slice(0, 155),
+      description,
       images: [image],
     },
   };
@@ -164,10 +176,11 @@ export default async function TripDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [trip, allTrips, charter] = await Promise.all([
+  const [trip, allTrips, charter, blogPosts] = await Promise.all([
     getTripPackageBySlug(slug),
     getTripPackages(),
     getCharter(),
+    getBlogPosts(),
   ]);
   if (!trip) notFound();
 
@@ -178,6 +191,7 @@ export default async function TripDetailPage({
   const species = charter?.targetSpecies ?? TARGET_SPECIES;
   const techniques = charter?.techniques ?? TECHNIQUES;
   const otherTrips = allTrips.filter((t) => t.slug !== slug).slice(0, 3);
+  const relatedPosts = getRelatedBlogPosts(slug, blogPosts, 3);
 
   const productSchema = generateTripProductSchema(trip);
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -358,6 +372,69 @@ export default async function TripDetailPage({
           </div>
         </aside>
       </div>
+
+      {/* Related reading */}
+      {relatedPosts.length > 0 && (
+        <div className="mt-16 lg:mt-24">
+          <div className="flex items-end justify-between gap-4 mb-8">
+            <h2 className="font-display text-2xl sm:text-3xl tracking-tight text-primary-950">
+              Related Reading
+            </h2>
+            <Link
+              href="/blog"
+              className="text-sm font-semibold text-primary-600 hover:text-primary-700 whitespace-nowrap"
+            >
+              All articles →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {relatedPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col rounded-2xl bg-white border border-slate-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+              >
+                <div className="relative h-40 bg-gradient-to-br from-primary-800 via-primary-600 to-lagoon-400 overflow-hidden">
+                  {post.ogImage?.asset?.url ? (
+                    <Image
+                      src={post.ogImage.asset.url}
+                      alt={post.ogImage.alt || post.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      placeholder="blur"
+                      blurDataURL={BLUR_PLACEHOLDER}
+                    />
+                  ) : (
+                    <BookOpen
+                      className="absolute -right-4 -bottom-6 h-36 w-36 text-white/10 rotate-[-15deg] group-hover:rotate-[-5deg] transition-transform duration-500"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="absolute top-4 left-4 inline-block rounded-full bg-gold-400 px-3 py-1 text-xs font-semibold text-primary-950">
+                    {post.primaryKeyword}
+                  </span>
+                </div>
+                <div className="flex flex-col grow p-6">
+                  <h3 className="font-display text-lg text-primary-950 group-hover:text-primary-600 transition-colors mb-2">
+                    {post.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-4">
+                    {post.metaDescription}
+                  </p>
+                  <time className="mt-auto text-xs text-slate-400" dateTime={post.publishedAt}>
+                    {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </time>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Other trips */}
       {otherTrips.length > 0 && (

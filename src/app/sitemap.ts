@@ -27,21 +27,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const speciesPages = species.map((s) => ({
     url: `${SITE_URL}/species/${s.slug}`,
-    lastModified: new Date(),
+    lastModified: s._updatedAt ? new Date(s._updatedAt) : new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
   const techniquePages = techniques.map((t) => ({
     url: `${SITE_URL}/techniques/${t.slug}`,
-    lastModified: new Date(),
+    lastModified: t._updatedAt ? new Date(t._updatedAt) : new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
   const locationPages = locations.map((l) => ({
     url: `${SITE_URL}/locations/${l.slug}`,
-    lastModified: new Date(),
+    lastModified: l._updatedAt ? new Date(l._updatedAt) : new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

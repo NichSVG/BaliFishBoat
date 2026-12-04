@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MessageCircle, Star, ShieldCheck, MapPin, Fish } from "lucide-react";
 import BookingInquiryForm from "@/components/BookingInquiryForm";
 import LocationMap from "@/components/LocationMap";
-import { WHATSAPP_LINK, SITE_URL } from "@/lib/constants";
+import { WHATSAPP_LINK, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { getTripPackages, getCharter } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -11,12 +11,14 @@ export const metadata: Metadata = {
     "Ready to fish? Send an inquiry or reach us on WhatsApp to book your Bali fishing charter from Serangan.",
   alternates: { canonical: "/contact" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Book a Bali Fishing Charter — Contact",
     description:
       "Ready to fish? Send an inquiry or reach us on WhatsApp to book your Bali fishing charter.",
     url: `${SITE_URL}/contact`,
   },
   twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
     card: "summary_large_image",
     title: "Book a Bali Fishing Charter — Contact",
     description:

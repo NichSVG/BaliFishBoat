@@ -7,7 +7,8 @@ import { ArrowLeft, Calendar, Tag, Clock, Fish } from "lucide-react";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { generateBlogPostSchema, generateBreadcrumbSchema } from "@/lib/structured-data";
-import { SITE_URL, SITE_NAME } from "@/lib/constants";
+import { getRelatedTrips } from "@/lib/related";
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/constants";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,6 +23,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
   if (!post) return { title: "Post Not Found" };
+  const ogImage = post.ogImage?.asset?.url
+    ? {
+        url: post.ogImage.asset.url,
+        width: 1200,
+        height: 630,
+        alt: post.ogImage.alt || `${post.title} — ${SITE_NAME}`,
+      }
+    : DEFAULT_OG_IMAGE;
   return {
     title: post.title,
     description: post.metaDescription,
@@ -32,13 +41,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${SITE_URL}/blog/${slug}`,
       type: "article",
       publishedTime: post.publishedAt,
-      images: [{ url: "/images/hero-bg.jpg", width: 1200, height: 630, alt: `${post.title} — ${SITE_NAME}` }],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.metaDescription,
-      images: ["/images/hero-bg.jpg"],
+      images: [ogImage.url],
     },
   };
 }
@@ -48,6 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getBlogPostBySlug(slug);
   if (!post) notFound();
 
+  const relatedTrips = getRelatedTrips(post);
   const blogSchema = generateBlogPostSchema(post);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: "/" },
@@ -102,10 +112,10 @@ export default async function BlogPostPage({ params }: Props) {
 
       <MarkdownRenderer content={post.body} />
 
-      {post.secondaryKeywords?.length > 0 && (
+      {(post.secondaryKeywords?.length ?? 0) > 0 && (
         <footer className="mt-12 pt-8 border-t border-slate-200">
           <div className="flex flex-wrap gap-2">
-            {post.secondaryKeywords.map((kw) => (
+            {post.secondaryKeywords?.map((kw) => (
               <span
                 key={kw}
                 className="inline-block rounded-full bg-primary-50 border border-primary-100 px-3 py-1 text-xs font-medium text-primary-800"
@@ -140,6 +150,23 @@ export default async function BlogPostPage({ params }: Props) {
           </Link>
         </div>
       </div>
+
+      {relatedTrips.length > 0 && (
+        <div className="mt-8">
+          <h2 className="font-display text-xl text-primary-950 mb-4">Related Trips</h2>
+          <div className="flex flex-wrap gap-3">
+            {relatedTrips.map((t) => (
+              <Link
+                key={t.slug}
+                href={`/trips/${t.slug}`}
+                className="rounded-full bg-white border border-slate-200 px-4 py-2 text-sm font-semibold text-primary-700 hover:border-primary-400 hover:bg-primary-50 transition-colors"
+              >
+                {t.label} →
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </article>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Gallery from "@/components/Gallery";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { galleryVideos } from "@/lib/galleryData";
 
 export const metadata: Metadata = {
@@ -9,12 +9,14 @@ export const metadata: Metadata = {
     "Photos and videos from our Bali fishing charters \u2014 catches, the boat, and moments on the water out of Serangan.",
   alternates: { canonical: "/gallery" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Fishing Charter Photos & Videos \u2014 Gallery",
     description:
       "Photos and videos from our Bali fishing charters \u2014 catches, the boat, and moments on the water.",
     url: `${SITE_URL}/gallery`,
   },
   twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
     card: "summary_large_image",
     title: "Fishing Charter Photos & Videos — Gallery",
     description:

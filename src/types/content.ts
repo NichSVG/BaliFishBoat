@@ -26,6 +26,7 @@ export interface SpeciesPreview {
   bestSeason?: string;
   difficulty?: string;
   image?: { asset?: { url: string }; alt?: string };
+  _updatedAt?: string;
 }
 
 export interface Technique {
@@ -51,6 +52,7 @@ export interface TechniquePreview {
   skillLevel?: string;
   bestFor?: string;
   image?: { asset?: { url: string }; alt?: string };
+  _updatedAt?: string;
 }
 
 export interface FishingLocation {
@@ -78,6 +80,7 @@ export interface FishingLocationPreview {
   region?: string;
   bestSeason?: string;
   image?: { asset?: { url: string }; alt?: string };
+  _updatedAt?: string;
 }
 
 export interface FishingReport {

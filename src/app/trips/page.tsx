@@ -7,7 +7,7 @@ import SchemaMarkup from "@/components/SchemaMarkup";
 import Reveal from "@/components/Reveal";
 import { getTripPackages, getCharter } from "@/lib/data";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Bali Fishing Trip Packages & Prices",
@@ -15,12 +15,14 @@ export const metadata: Metadata = {
     "Browse Bali fishing charter packages — half-day, full-day, shared and private trips from Serangan. Prices, durations, and what's included.",
   alternates: { canonical: "/trips" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Bali Fishing Trip Packages & Prices",
     description:
       "Browse Bali fishing charter packages — half-day, full-day, shared and private trips from Serangan.",
     url: `${SITE_URL}/trips`,
   },
   twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
     card: "summary_large_image",
     title: "Bali Fishing Trip Packages & Prices",
     description:

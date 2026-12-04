@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/data";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { Fish } from "lucide-react";
 
 export const revalidate = 60;
@@ -12,12 +12,14 @@ export const metadata: Metadata = {
     "Bali fishing blog with species guides, seasonal tips, and local knowledge from captains who fish Serangan waters daily.",
   alternates: { canonical: "/blog" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Bali Fishing Blog — Tips, Species & Seasonal Guides",
     description:
       "Bali fishing blog with species guides, seasonal tips, and local knowledge from Serangan captains.",
     url: `${SITE_URL}/blog`,
   },
   twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
     card: "summary_large_image",
     title: "Bali Fishing Blog — Tips, Species & Seasonal Guides",
     description:

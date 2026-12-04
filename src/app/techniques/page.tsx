@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Zap } from "lucide-react";
 import { getTechniqueList } from "@/lib/data";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
@@ -16,11 +16,13 @@ export const metadata: Metadata = {
     "Learn the fishing techniques used in Bali waters — trolling, jigging, popping, bottom fishing, and casting. Best methods for each species.",
   alternates: { canonical: "/techniques" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Fishing Techniques in Bali",
     description: "Learn the fishing techniques used in Bali waters.",
     url: `${SITE_URL}/techniques`,
   },
   twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
     card: "summary_large_image",
     title: "Fishing Techniques in Bali",
     description: "Learn the fishing techniques used in Bali waters.",

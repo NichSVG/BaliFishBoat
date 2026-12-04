@@ -60,16 +60,22 @@ export interface InquiryFormData {
   honeypot?: string;
 }
 
+export interface BlogImage {
+  asset?: { url: string };
+  alt?: string;
+}
+
 export interface BlogPostPreview {
   slug: string;
   title: string;
   metaDescription: string;
   primaryKeyword: string;
+  secondaryKeywords?: string[];
   publishedAt: string;
+  ogImage?: BlogImage;
 }
 
 export interface BlogPost extends BlogPostPreview {
-  secondaryKeywords: string[];
   body: string;
   internalLinks: { anchor: string; note: string }[];
 }

@@ -3,6 +3,14 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://balifishboa
 export const SITE_DESCRIPTION =
   "Private fishing charters out of Serangan, Bali. Target Mahi Mahi, Yellowfin Tuna, and more on a 36ft yacht with experienced local crew.";
 
+/** Default Open Graph / Twitter share image reused across pages. */
+export const DEFAULT_OG_IMAGE = {
+  url: "/images/hero-bg.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Private fishing charter in Bali departing from Serangan",
+} as const;
+
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
 export const WHATSAPP_MESSAGE = encodeURIComponent(
   "Hi! I'm interested in booking a fishing trip. Can you help me with availability and pricing?"

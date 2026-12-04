@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Fish } from "lucide-react";
 import { getSpeciesList } from "@/lib/data";
-import { SITE_URL } from "@/lib/constants";
+import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
@@ -16,11 +16,13 @@ export const metadata: Metadata = {
     "Complete guide to fish species you can catch in Bali — Yellowfin Tuna, Mahi Mahi, GT, Marlin, and more. Best seasons, techniques, and bait.",
   alternates: { canonical: "/species" },
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Fish Species in Bali — Complete Guide",
     description: "Complete guide to fish species you can catch in Bali.",
     url: `${SITE_URL}/species`,
   },
   twitter: {
+    images: [DEFAULT_OG_IMAGE.url],
     card: "summary_large_image",
     title: "Fish Species in Bali — Complete Guide",
     description: "Complete guide to fish species you can catch in Bali.",

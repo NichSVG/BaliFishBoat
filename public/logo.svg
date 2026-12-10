@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 80" role="img" aria-label="Bali Fishing Trips logo">
+  <g transform="translate(4 8)">
+    <circle cx="32" cy="32" r="32" fill="#1a586c"/>
+    <path d="M14 31c6.4-7.6 17.6-7.6 24 0-6.4 7.6-17.6 7.6-24 0z" fill="#ffffff"/>
+    <path d="M38 31l10-6.4v12.8z" fill="#ffffff"/>
+    <circle cx="21.2" cy="29.2" r="1.8" fill="#1a586c"/>
+    <path d="M14 44c4-2.8 8-2.8 12 0s8 2.8 12 0 8-2.8 12 0" stroke="#7fd8de" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="84" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="600" fill="#082834" letter-spacing="-0.5">Bali Fishing Trips</text>
+  <text x="85" y="58" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748b" letter-spacing="4">SERANGAN · BALI</text>
+</svg>

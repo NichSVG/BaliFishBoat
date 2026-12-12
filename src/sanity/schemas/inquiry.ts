@@ -35,6 +35,7 @@ export default defineType({
           { title: "6 Hours Jigging and Casting", value: "jigging-casting-6hr" },
           { title: "Full Day Trip", value: "full-day" },
           { title: "Full Day Trip – Jigging and Popping", value: "full-day-jigging-popping" },
+          { title: "Nusa Penida Fishing & Snorkeling", value: "nusa-penida-snorkeling" },
         ],
       },
       validation: (rule) => rule.required(),

@@ -28,6 +28,10 @@ export const TRIP_ARTICLE_KEYWORDS: Record<string, string[]> = {
     "jigging", "popping", "giant trevally", "gt", "dogtooth", "tuna",
     "sport fishing", "deep sea",
   ],
+  "nusa-penida-snorkeling": [
+    "nusa penida", "nusa lembongan", "snorkel", "snorkeling", "island",
+    "deep sea", "tuna", "mahi", "full day", "day trip",
+  ],
 };
 
 const TRIP_LABELS: Record<string, string> = {
@@ -38,6 +42,7 @@ const TRIP_LABELS: Record<string, string> = {
   "jigging-casting-6hr": "6 Hours Jigging & Casting",
   "full-day": "Full Day Trip",
   "full-day-jigging-popping": "Full Day Jigging & Popping",
+  "nusa-penida-snorkeling": "Nusa Penida Fishing & Snorkeling",
 };
 
 function haystack(post: BlogPostPreview): string {

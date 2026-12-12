@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/data";
+import { getBlogImage } from "@/lib/blogImages";
+import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
 import { ArrowLeft, Calendar, Tag, Clock, Fish } from "lucide-react";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import { generateBlogPostSchema, generateBreadcrumbSchema } from "@/lib/structured-data";
 import { getRelatedTrips } from "@/lib/related";
-import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from "@/lib/constants";
+import { SITE_URL, SITE_NAME } from "@/lib/constants";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
   if (!post) return { title: "Post Not Found" };
+  const cover = getBlogImage(post);
   const ogImage = post.ogImage?.asset?.url
     ? {
         url: post.ogImage.asset.url,
@@ -30,7 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         height: 630,
         alt: post.ogImage.alt || `${post.title} — ${SITE_NAME}`,
       }
-    : DEFAULT_OG_IMAGE;
+    : {
+        url: `${SITE_URL}${cover.src}`,
+        width: 1200,
+        height: 630,
+        alt: cover.alt,
+      };
   return {
     title: post.title,
     description: post.metaDescription,
@@ -58,6 +67,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const relatedTrips = getRelatedTrips(post);
+  const cover = getBlogImage(post);
   const blogSchema = generateBlogPostSchema(post);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: "/" },
@@ -109,6 +119,19 @@ export default async function BlogPostPage({ params }: Props) {
           </span>
         </div>
       </header>
+
+      <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 mb-10">
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, 768px"
+          className="object-cover"
+          placeholder="blur"
+          blurDataURL={BLUR_PLACEHOLDER}
+        />
+      </div>
 
       <MarkdownRenderer content={post.body} />
 

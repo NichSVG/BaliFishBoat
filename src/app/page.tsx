@@ -34,14 +34,14 @@ export const metadata: Metadata = {
     description:
       "Book a private fishing charter in Bali. Half-day and full-day trips from Serangan targeting Yellowfin Tuna, Mahi Mahi, GT, and more.",
     url: SITE_URL,
-    images: [{ url: "/images/hero-bg.jpg", width: 1200, height: 630, alt: "Bali fishing charter" }],
+    images: [{ url: "/images/hero-boat.jpg", width: 1200, height: 630, alt: "Bali fishing charter boat" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Private Fishing Charters in Bali — Serangan Departures",
     description:
       "Book a private fishing charter in Bali. Half-day and full-day trips from Serangan targeting Yellowfin Tuna, Mahi Mahi, GT, and more.",
-    images: ["/images/hero-bg.jpg"],
+    images: ["/images/hero-boat.jpg"],
   },
 };
 

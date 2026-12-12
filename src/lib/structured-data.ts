@@ -5,7 +5,7 @@ import type { TripPackage, BlogPost } from "@/types/charter";
 type JsonLdSchema = Record<string, unknown> | Record<string, unknown>[];
 
 const LOGO_URL = `${SITE_URL}/icon.svg`;
-const HERO_IMAGE = `${SITE_URL}/images/hero-bg.jpg`;
+const HERO_IMAGE = `${SITE_URL}/images/hero-boat.jpg`;
 
 /** Organization identity, reused across the site and referenced by @id. */
 export function generateOrganizationSchema() {

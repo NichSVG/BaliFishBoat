@@ -10,9 +10,10 @@ export const TRIP_IMAGES: Record<string, string> = {
   "sunset-trip": "/images/gallery/IMG-20260711-WA0019.jpg",
   "half-day-private": "/images/gallery/showing-off-catches.jpg",
   "three-quarter-day": "/images/gallery/many-fishes.jpg",
-  "jigging-casting-6hr": "/images/gallery/fishing-equipment.jpg",
+  "jigging-casting-6hr": "/images/boat/fishing-setup-01.jpg",
   "full-day": "/images/gallery/big-catch.jpg",
   "full-day-jigging-popping": "/images/gallery/big-catch-2.jpg",
+  "nusa-penida-snorkeling": "/images/boat/boat-exterior-05.jpg",
 };
 
 export const TRIP_IMAGE_FALLBACK = "/images/gallery/big-catch.jpg";
@@ -42,6 +43,9 @@ export const CREW: { name: string; role: string; note: string; photo: string }[]
     photo: "/images/gallery/fishing-equipment.jpg",
   },
 ];
+
+/** The charter boat's name. */
+export const BOAT_NAME = "Bountiful Bali";
 
 /** Boat spec sheet — facts from charter data (max speed omitted pending owner confirmation). */
 export const BOAT_SPECS: { icon: string; label: string; value: string }[] = [
@@ -101,6 +105,7 @@ export const TRIP_BAR_INFO: Record<string, { price: number; hours: number }> = {
   "jigging-casting-6hr": { price: 650, hours: 6 },
   "full-day": { price: 750, hours: 8 },
   "full-day-jigging-popping": { price: 800, hours: 8 },
+  "nusa-penida-snorkeling": { price: 900, hours: 8 },
 };
 
 /** Announcement bar under header (set false to hide). */

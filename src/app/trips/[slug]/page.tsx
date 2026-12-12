@@ -4,10 +4,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   Clock, Sunrise, Users, Banknote, Check, Star, ShieldCheck, MessageCircle,
-  Car, Fish, ChevronRight, BookOpen,
+  Car, Fish, ChevronRight,
 } from "lucide-react";
 import { getTripPackageBySlug, getTripPackages, getCharter, getBlogPosts } from "@/lib/data";
 import { getRelatedBlogPosts } from "@/lib/related";
+import { getBlogImage } from "@/lib/blogImages";
 import { INCLUSIONS, SITE_URL, WHATSAPP_LINK, TARGET_SPECIES, TECHNIQUES } from "@/lib/constants";
 import { TRIP_IMAGES, TRIP_IMAGE_FALLBACK } from "@/lib/ui-data";
 import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
@@ -268,7 +269,7 @@ export default async function TripDetailPage({
                 />
               </div>
               <div className="grid grid-cols-3 gap-3">
-                {["/images/gallery/happy-customer.jpg", "/images/gallery/many-fishes.jpg", "/images/gallery/36ft-yacht.jpg"].map((src) => (
+                {["/images/gallery/happy-customer.jpg", "/images/boat/fishing-setup-01.jpg", "/images/boat/boat-exterior-04.jpg"].map((src) => (
                   <Link
                     key={src}
                     href="/gallery"
@@ -388,50 +389,47 @@ export default async function TripDetailPage({
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {relatedPosts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group flex flex-col rounded-2xl bg-white border border-slate-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden"
-              >
-                <div className="relative h-40 bg-gradient-to-br from-primary-800 via-primary-600 to-lagoon-400 overflow-hidden">
-                  {post.ogImage?.asset?.url ? (
+            {relatedPosts.map((post) => {
+              const cover = getBlogImage(post);
+              return (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="group flex flex-col rounded-2xl bg-white border border-slate-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                >
+                  <div className="relative h-40 bg-slate-100 overflow-hidden">
                     <Image
-                      src={post.ogImage.asset.url}
-                      alt={post.ogImage.alt || post.title}
+                      src={post.ogImage?.asset?.url ?? cover.src}
+                      alt={post.ogImage?.alt || cover.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       placeholder="blur"
                       blurDataURL={BLUR_PLACEHOLDER}
                     />
-                  ) : (
-                    <BookOpen
-                      className="absolute -right-4 -bottom-6 h-36 w-36 text-white/10 rotate-[-15deg] group-hover:rotate-[-5deg] transition-transform duration-500"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="absolute top-4 left-4 inline-block rounded-full bg-gold-400 px-3 py-1 text-xs font-semibold text-primary-950">
-                    {post.primaryKeyword}
-                  </span>
-                </div>
-                <div className="flex flex-col grow p-6">
-                  <h3 className="font-display text-lg text-primary-950 group-hover:text-primary-600 transition-colors mb-2">
-                    {post.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-4">
-                    {post.metaDescription}
-                  </p>
-                  <time className="mt-auto text-xs text-slate-400" dateTime={post.publishedAt}>
-                    {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
-                  </time>
-                </div>
-              </Link>
-            ))}
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary-950/70 via-primary-950/10 to-transparent" />
+                    <span className="absolute top-4 left-4 inline-block rounded-full bg-gold-400 px-3 py-1 text-xs font-semibold text-primary-950">
+                      {post.primaryKeyword}
+                    </span>
+                  </div>
+                  <div className="flex flex-col grow p-6">
+                    <h3 className="font-display text-lg text-primary-950 group-hover:text-primary-600 transition-colors mb-2">
+                      {post.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-4">
+                      {post.metaDescription}
+                    </p>
+                    <time className="mt-auto text-xs text-slate-400" dateTime={post.publishedAt}>
+                      {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </time>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}

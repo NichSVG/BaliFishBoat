@@ -1,14 +1,14 @@
 export const SITE_NAME = "Bali Fishing Trips";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://balifishboat.com";
 export const SITE_DESCRIPTION =
-  "Private fishing charters out of Serangan, Bali. Target Mahi Mahi, Yellowfin Tuna, and more on a 36ft yacht with experienced local crew.";
+  "Private fishing charters out of Serangan, Bali aboard Bountiful Bali — a 36ft yacht targeting Mahi Mahi, Yellowfin Tuna, and more with experienced local crew.";
 
 /** Default Open Graph / Twitter share image reused across pages. */
 export const DEFAULT_OG_IMAGE = {
-  url: "/images/hero-bg.jpg",
+  url: "/images/hero-boat.jpg",
   width: 1200,
   height: 630,
-  alt: "Private fishing charter in Bali departing from Serangan",
+  alt: "The Bountiful Bali fishing charter boat departing from Serangan, Bali",
 } as const;
 
 export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
@@ -105,6 +105,11 @@ export const FAQS = [
     question: "Can non-fishers join the trip?",
     answer:
       "Yes. The boat has shaded seating, a toilet, and comfortable cruising. Non-fishers can relax, snorkel, or just enjoy the ocean views while others fish.",
+  },
+  {
+    question: "Do you offer a fishing and snorkeling trip?",
+    answer:
+      "Yes — our Nusa Penida Fishing & Snorkeling trip is a full-day private excursion to Nusa Penida and Nusa Lembongan. We troll the drop-offs for tuna and mahi mahi, then anchor over a reef to snorkel. Snorkeling gear, lunch and hotel pickup are included.",
   },
   {
     question: "How rough is the ocean in Bali?",

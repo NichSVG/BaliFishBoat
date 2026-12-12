@@ -4,11 +4,11 @@ import SectionHeader from "@/components/SectionHeader";
 import Reveal from "@/components/Reveal";
 
 const mosaicImages = [
-  { src: "/images/gallery/big-catch.jpg", alt: "Guest holding a Mahi Mahi on a Bali fishing charter", caption: "A prize Mahi Mahi, offshore" },
+  { src: "/images/boat/boat-exterior-04.jpg", alt: "The Bountiful Bali fishing charter boat in Serangan harbor", caption: "Our boat, ready to go" },
   { src: "/images/gallery/happy-customer.jpg", alt: "Happy guest with a fresh catch on a Bali fishing trip", caption: "Smiles all around" },
   { src: "/images/gallery/many-fishes.jpg", alt: "Multiple fish caught on a single Bali fishing trip", caption: "A full day's haul" },
   { src: "/images/gallery/showing-off-catches.jpg", alt: "Anglers showing off their catch from Serangan", caption: "Showing off the catch" },
-  { src: "/images/gallery/long-catch.jpg", alt: "Fresh catch from the waters of Serangan, Bali", caption: "Fresh from Serangan waters" },
+  { src: "/images/boat/fishing-setup-01.jpg", alt: "Rods rigged and ready on the deck of a Bali charter boat", caption: "Rods rigged on deck" },
 ];
 
 /** "From the Water" — asymmetric gallery mosaic (BLUEPRINT §2.7). */

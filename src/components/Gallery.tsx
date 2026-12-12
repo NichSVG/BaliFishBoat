@@ -14,10 +14,14 @@ type GalleryItem =
   | { type: "video"; id: string; src: string; thumbnail: string; alt: string; caption: string; category: Category };
 
 const images: Extract<GalleryItem, { type: "image" }>[] = [
-  { type: "image", src: "/images/gallery/36ft-yacht.jpg", alt: "36ft GT 70 fishing yacht anchored off Serangan, Bali", caption: "Our 36ft GT 70 yacht — comfortable and ready for action", category: "boat" },
+  { type: "image", src: "/images/boat/boat-exterior-05.jpg", alt: "The Bountiful Bali fishing charter boat in Serangan harbor, Bali", caption: "Our charter boat out of Serangan harbor", category: "boat" },
+  { type: "image", src: "/images/boat/boat-exterior-01.jpg", alt: "Fishing charter boat heading out from Serangan, Bali", caption: "Heading out for a day on the water", category: "boat" },
+  { type: "image", src: "/images/boat/boat-exterior-07.jpg", alt: "Charter boat alongside the dock in Serangan, Bali", caption: "Alongside in Serangan harbor", category: "boat" },
+  { type: "image", src: "/images/boat/fishing-setup-01.jpg", alt: "Rods rigged and ready on the deck of a Bali charter boat", caption: "Rods rigged and ready on deck", category: "onboard" },
+  { type: "image", src: "/images/boat/equipment-01.jpg", alt: "Quality rods, reels and safety gear on board", caption: "Quality rods, reels and safety gear", category: "onboard" },
+  { type: "image", src: "/images/boat/fishing-setup-03.jpg", alt: "Cushioned seating and fishing stations on a Bali charter boat", caption: "Cushioned seating and fishing stations", category: "onboard" },
   { type: "image", src: "/images/gallery/happy-group.jpg", alt: "Happy group of anglers after a Bali fishing trip", caption: "Happy anglers after a great day on the water", category: "guests" },
   { type: "image", src: "/images/gallery/showing-off-catches.jpg", alt: "Anglers showing off their catch from Serangan", caption: "Showing off the day's catch", category: "catches" },
-  { type: "image", src: "/images/gallery/fishing-equipment.jpg", alt: "Quality rods, reels and tackle on board", caption: "Quality rods, reels, and tackle provided", category: "onboard" },
   { type: "image", src: "/images/gallery/big-catch.jpg", alt: "Guest holding a Mahi Mahi on a Bali fishing charter", caption: "A prize catch — Mahi Mahi offshore", category: "catches" },
   { type: "image", src: "/images/gallery/happy-customer.jpg", alt: "Happy guest holding a fresh catch", caption: "Smiles all around after landing this one", category: "guests" },
   { type: "image", src: "/images/gallery/big-catch-2.jpg", alt: "Another successful catch on a Bali fishing trip", caption: "Another successful haul", category: "catches" },

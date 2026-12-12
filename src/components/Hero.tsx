@@ -39,8 +39,8 @@ export default function Hero({ overallRating, reviewCount }: HeroProps) {
     <section className="relative overflow-hidden text-white min-h-[92svh] lg:min-h-[88vh] flex items-end">
       {/* Background image — next/image priority for LCP */}
       <Image
-        src="/images/hero-bg.jpg"
-        alt="Guest fighting a fish on a Bali fishing charter from Serangan"
+        src="/images/hero-boat.jpg"
+        alt="The Bountiful Bali fishing charter boat heading out from Serangan, Bali"
         fill
         priority
         sizes="100vw"
@@ -73,8 +73,8 @@ export default function Hero({ overallRating, reviewCount }: HeroProps) {
           </h1>
 
           <p className="text-base sm:text-xl text-white/90 mb-7 max-w-2xl leading-relaxed drop-shadow">
-            Target Yellowfin Tuna and Mahi Mahi aboard a 36ft private yacht. Local crew,
-            all-inclusive trips, hotel pickup — you keep the catch.
+            Target Yellowfin Tuna and Mahi Mahi aboard Bountiful Bali, our 36ft private yacht.
+            Local crew, all-inclusive trips, hotel pickup — you keep the catch.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mb-9">

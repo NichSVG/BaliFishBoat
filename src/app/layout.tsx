@@ -45,10 +45,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero-bg.jpg",
+        url: "/images/hero-boat.jpg",
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} fishing charter in Bali`,
+        alt: `${SITE_NAME} fishing charter boat in Bali`,
       },
     ],
   },
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} — Private Fishing Charters in Bali`,
     description: SITE_DESCRIPTION,
-    images: ["/images/hero-bg.jpg"],
+    images: ["/images/hero-boat.jpg"],
   },
   robots: {
     index: true,

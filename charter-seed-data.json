@@ -30,7 +30,7 @@
     }
   },
   "boat": {
-    "name": "TBD — confirm with owner",
+    "name": "Bountiful Bali",
     "category": "Yacht / Cruiser",
     "manufacturer": "GT 70",
     "lengthFt": 36,
@@ -134,6 +134,27 @@
       "priceUsd": 800,
       "pricingUnit": "per boat",
       "description": "A full day built around jigging and popping technique, for anglers targeting a specific style of fishing."
+    },
+    {
+      "slug": "nusa-penida-snorkeling",
+      "name": "Nusa Penida Fishing & Snorkeling",
+      "durationHours": 8,
+      "startTime": "07:00",
+      "bookingType": "private",
+      "maxGuestsIncluded": 4,
+      "extraGuestPriceUsd": 50,
+      "priceUsd": 900,
+      "pricingUnit": "per boat",
+      "includes": [
+        "Fishing license",
+        "Hotel/villa pickup",
+        "Snorkeling gear & guide",
+        "Drinks and snacks",
+        "Lunch on board",
+        "Guests keep their catch",
+        "Free cancellation up to 30 days before the trip"
+      ],
+      "description": "A full-day private excursion across the Badung Strait to Nusa Penida and Nusa Lembongan — troll the drop-offs for tuna and mahi mahi, then anchor over a reef to snorkel. The whole boat is yours for the day, with snorkeling gear, lunch and hotel pickup included."
     }
   ],
   "includedAsStandard": [

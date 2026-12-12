@@ -21,6 +21,7 @@ const tripLinks = [
   { href: "/trips/half-day-private", label: "Half Day Private — $550" },
   { href: "/trips/full-day", label: "Full Day Trip — $750" },
   { href: "/trips/full-day-jigging-popping", label: "Full Day Jigging & Popping — $800" },
+  { href: "/trips/nusa-penida-snorkeling", label: "Nusa Penida Fishing & Snorkeling — $900" },
 ];
 
 export default function Footer() {
@@ -50,7 +51,7 @@ export default function Footer() {
               </p>
               <p className="flex items-center gap-2">
                 <Fish className="h-4 w-4 text-lagoon-400" />
-                36ft yacht, up to 8 guests
+                Bountiful Bali · 36ft yacht, up to 8 guests
               </p>
             </div>
           </div>
@@ -82,7 +83,7 @@ export default function Footer() {
               ))}
               <li>
                 <Link href="/trips" className="text-lagoon-300 hover:text-lagoon-400 font-medium transition-colors">
-                  All 7 packages →
+                  All 8 packages →
                 </Link>
               </li>
             </ul>

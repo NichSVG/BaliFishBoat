@@ -16,6 +16,7 @@ const packageNames: Record<string, string> = {
   "jigging-casting-6hr": "6 Hours Jigging and Casting",
   "full-day": "Full Day Trip",
   "full-day-jigging-popping": "Full Day Trip – Jigging and Popping",
+  "nusa-penida-snorkeling": "Nusa Penida Fishing & Snorkeling",
 };
 
 export default function BookingInquiryForm({ trips }: { trips: TripPackage[] }) {

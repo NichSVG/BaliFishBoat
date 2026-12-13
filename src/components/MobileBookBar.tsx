@@ -14,7 +14,7 @@ import { TRIP_BAR_INFO } from "@/lib/ui-data";
 export default function MobileBookBar() {
   const pathname = usePathname();
 
-  const tripMatch = pathname.match(/^\/trips\/([^/]+)\/?$/);
+  const tripMatch = pathname.match(/^\/(?:trips|excursions)\/([^/]+)\/?$/);
   const tripInfo = tripMatch ? TRIP_BAR_INFO[tripMatch[1]] : undefined;
 
   return (

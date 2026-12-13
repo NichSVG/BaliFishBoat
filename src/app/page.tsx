@@ -21,8 +21,11 @@ import {
   Anchor, Fish, Waves, Shield, Clock, MapPin, MessageCircle, Car,
 } from "lucide-react";
 import { getTripPackages, getCharter, getTestimonials, getReviewThemes } from "@/lib/data";
+import { splitTrips, isExcursionNew } from "@/lib/trip-categories";
 import { TARGET_SPECIES, TECHNIQUES, SITE_URL, WHATSAPP_LINK } from "@/lib/constants";
-import { BLUR_PLACEHOLDER } from "@/lib/ui-data";
+import { BLUR_PLACEHOLDER, TRIP_IMAGES, TRIP_IMAGE_FALLBACK } from "@/lib/ui-data";
+
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Private Fishing Charters in Bali — Serangan Departures",
@@ -61,7 +64,10 @@ export default async function HomePage() {
     getTestimonials(),
   ]);
   const reviewThemes = getReviewThemes();
-  const featuredTrips = trips.slice(0, 3);
+  const { fishingTrips, excursions } = splitTrips(trips);
+  const featuredTrips = fishingTrips.slice(0, 3);
+  const featuredExcursion = excursions[0];
+  const showExcursionNew = isExcursionNew();
   const overall = charter?.ratingSnapshot?.overall ?? 4.4;
   const reviewCount = charter?.ratingSnapshot?.reviewCount ?? 126;
 
@@ -83,7 +89,7 @@ export default async function HomePage() {
               href="/trips"
               className="hidden lg:inline-flex items-center mb-14 text-sm font-semibold text-primary-600 hover:text-primary-700 underline-offset-4 hover:underline"
             >
-              View all {trips.length} packages →
+              View all {fishingTrips.length} packages →
             </Link>
           </div>
         </Reveal>
@@ -94,17 +100,67 @@ export default async function HomePage() {
             </Reveal>
           ))}
         </div>
-        {trips.length > 3 && (
+        {fishingTrips.length > 3 && (
           <div className="text-center mt-10">
             <Link
               href="/trips"
               className="inline-flex items-center rounded-full bg-primary-700 px-7 py-3 text-sm font-semibold text-white hover:bg-primary-800 transition-colors"
             >
-              View All {trips.length} Packages
+              View All {fishingTrips.length} Packages
             </Link>
           </div>
         )}
       </section>
+
+      {/* Featured excursion */}
+      {featuredExcursion && (
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20 lg:pb-28">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-3xl bg-primary-950 text-white shadow-card">
+              <Image
+                src={TRIP_IMAGES[featuredExcursion.slug] ?? TRIP_IMAGE_FALLBACK}
+                alt={`${featuredExcursion.name} — Bali fishing and snorkeling excursion`}
+                fill
+                sizes="100vw"
+                className="object-cover opacity-45"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-primary-950 via-primary-950/85 to-primary-950/20" />
+              <div className="relative max-w-xl p-8 sm:p-10 lg:p-14">
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-lagoon-300">
+                    Excursions
+                  </span>
+                  {showExcursionNew && (
+                    <span className="rounded-full bg-gold-400 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary-950">
+                      New!
+                    </span>
+                  )}
+                </div>
+                <h2 className="font-display text-3xl sm:text-4xl tracking-tight mb-3">
+                  {featuredExcursion.name}
+                </h2>
+                <p className="text-white/85 leading-relaxed mb-6 max-w-lg">
+                  {featuredExcursion.description}
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/excursions"
+                    className="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary-950 hover:bg-sand-100 transition-colors"
+                  >
+                    Explore the Excursion
+                  </Link>
+                  <Link
+                    href={`/excursions/${featuredExcursion.slug}`}
+                    className="inline-flex items-center rounded-full border-2 border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+                  >
+                    {`${featuredExcursion.durationHours}h · $${featuredExcursion.priceUsd}`}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+      )}
 
       {/* Why Fish With Us */}
       <section className="bg-sand-50 py-20 lg:py-28">

@@ -5,9 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, MessageCircle, Star } from "lucide-react";
 import { WHATSAPP_LINK } from "@/lib/constants";
+import { isExcursionNew } from "@/lib/trip-categories";
 
 const navLinks = [
   { href: "/trips", label: "Trips" },
+  { href: "/excursions", label: "Excursions" },
   { href: "/species", label: "Species" },
   { href: "/techniques", label: "Techniques" },
   { href: "/locations", label: "Locations" },
@@ -37,7 +39,12 @@ function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [excursionIsNew, setExcursionIsNew] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    setExcursionIsNew(isExcursionNew());
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -94,7 +101,14 @@ export default function Header() {
                     }`}
                     aria-current={active ? "page" : undefined}
                   >
-                    {link.label}
+                    <span className="inline-flex items-center gap-1.5">
+                      {link.label}
+                      {link.href === "/excursions" && excursionIsNew && (
+                        <span className="rounded-full bg-gold-400 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary-950">
+                          New
+                        </span>
+                      )}
+                    </span>
                     {active && (
                       <span className="absolute -bottom-[5px] left-0 right-0 h-0.5 bg-gold-400 rounded-full" />
                     )}
@@ -147,7 +161,14 @@ export default function Header() {
                   <span className="text-sm font-sans font-semibold text-gold-500 tabular-nums">
                     0{i + 1}
                   </span>
-                  {link.label}
+                  <span className="inline-flex items-center gap-2">
+                    {link.label}
+                    {link.href === "/excursions" && excursionIsNew && (
+                      <span className="rounded-full bg-gold-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary-950">
+                        New
+                      </span>
+                    )}
+                  </span>
                 </Link>
               );
             })}

@@ -6,6 +6,7 @@ import FishingBookerWidget from "@/components/FishingBookerWidget";
 const exploreLinks = [
   { href: "/", label: "Home" },
   { href: "/trips", label: "Trip Packages" },
+  { href: "/excursions", label: "Excursions" },
   { href: "/species", label: "Fish Species" },
   { href: "/techniques", label: "Fishing Techniques" },
   { href: "/locations", label: "Fishing Locations" },
@@ -21,7 +22,6 @@ const tripLinks = [
   { href: "/trips/half-day-private", label: "Half Day Private — $550" },
   { href: "/trips/full-day", label: "Full Day Trip — $750" },
   { href: "/trips/full-day-jigging-popping", label: "Full Day Jigging & Popping — $800" },
-  { href: "/trips/nusa-penida-snorkeling", label: "Nusa Penida Fishing & Snorkeling — $900" },
 ];
 
 export default function Footer() {
@@ -82,8 +82,16 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                <Link
+                  href="/excursions"
+                  className="inline-flex items-center gap-1.5 text-gold-400 hover:text-gold-300 font-semibold transition-colors"
+                >
+                  Nusa Penida Excursion →
+                </Link>
+              </li>
+              <li>
                 <Link href="/trips" className="text-lagoon-300 hover:text-lagoon-400 font-medium transition-colors">
-                  All 8 packages →
+                  All fishing trips →
                 </Link>
               </li>
             </ul>

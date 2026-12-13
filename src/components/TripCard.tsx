@@ -3,9 +3,13 @@ import Link from "next/link";
 import { Clock, Sunrise, Users } from "lucide-react";
 import type { TripPackage } from "@/types/charter";
 import { TRIP_IMAGES, TRIP_IMAGE_FALLBACK, MOST_POPULAR_SLUG } from "@/lib/ui-data";
+import { isExcursion, isExcursionNew } from "@/lib/trip-categories";
 
 export default function TripCard({ trip }: { trip: TripPackage }) {
   const image = TRIP_IMAGES[trip.slug] ?? TRIP_IMAGE_FALLBACK;
+  const excursion = isExcursion(trip.slug);
+  const showNew = excursion && isExcursionNew();
+  const href = excursion ? `/excursions/${trip.slug}` : `/trips/${trip.slug}`;
   // pricingUnit may be unset in CMS — treat anything except explicit "per person" as per-boat
   const perPerson =
     trip.pricingUnit !== "per person"
@@ -14,7 +18,7 @@ export default function TripCard({ trip }: { trip: TripPackage }) {
 
   return (
     <Link
-      href={`/trips/${trip.slug}`}
+      href={href}
       className="group flex flex-col rounded-2xl bg-white border border-slate-100 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden"
     >
       {/* Image header */}
@@ -36,7 +40,12 @@ export default function TripCard({ trip }: { trip: TripPackage }) {
         >
           {trip.bookingType === "shared" ? "Shared" : "Private"}
         </span>
-        {trip.slug === MOST_POPULAR_SLUG && (
+        {showNew && (
+          <span className="absolute top-3 left-3 rounded-full bg-gold-400 px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-950 shadow-sm">
+            New!
+          </span>
+        )}
+        {!showNew && trip.slug === MOST_POPULAR_SLUG && (
           <span className="absolute top-3 left-3 rounded-full bg-white/90 backdrop-blur px-3 py-1 text-xs font-semibold text-gold-600">
             ★ Most popular
           </span>

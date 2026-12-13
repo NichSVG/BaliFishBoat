@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
+import { splitTrips } from "@/lib/trip-categories";
 import {
   getTripPackages, getBlogPosts, getSpeciesList,
   getTechniqueList, getLocationList, getFishingReportList,
@@ -11,8 +12,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getTechniqueList(), getLocationList(), getFishingReportList(),
   ]);
 
-  const tripPages = trips.map((t) => ({
+  const { fishingTrips, excursions } = splitTrips(trips);
+
+  const tripPages = fishingTrips.map((t) => ({
     url: `${SITE_URL}/trips/${t.slug}`,
+    lastModified: t._updatedAt ? new Date(t._updatedAt) : new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  const excursionPages = excursions.map((t) => ({
+    url: `${SITE_URL}/excursions/${t.slug}`,
     lastModified: t._updatedAt ? new Date(t._updatedAt) : new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.8,
@@ -58,6 +68,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/trips`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
     ...tripPages,
+    { url: `${SITE_URL}/excursions`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    ...excursionPages,
     { url: `${SITE_URL}/species`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     ...speciesPages,
     { url: `${SITE_URL}/techniques`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },

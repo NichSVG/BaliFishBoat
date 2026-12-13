@@ -5,7 +5,9 @@ import {
   Car, Fish, ChevronRight, Waves,
 } from "lucide-react";
 import { INCLUSIONS, WHATSAPP_LINK, TARGET_SPECIES, TECHNIQUES } from "@/lib/constants";
-import { TRIP_IMAGES, TRIP_IMAGE_FALLBACK, BLUR_PLACEHOLDER } from "@/lib/ui-data";
+import {
+  TRIP_IMAGES, TRIP_IMAGE_FALLBACK, BLUR_PLACEHOLDER, TRIP_MEDIA, DEFAULT_TRIP_STRIP,
+} from "@/lib/ui-data";
 import SchemaMarkup from "@/components/SchemaMarkup";
 import FAQAccordion from "@/components/FAQAccordion";
 import TripCard from "@/components/TripCard";
@@ -149,7 +151,9 @@ export default function TripDetail({
   species = TARGET_SPECIES,
   techniques = TECHNIQUES,
 }: TripDetailProps) {
-  const image = TRIP_IMAGES[trip.slug] ?? TRIP_IMAGE_FALLBACK;
+  const media = TRIP_MEDIA[trip.slug];
+  const image = media?.main ?? TRIP_IMAGES[trip.slug] ?? TRIP_IMAGE_FALLBACK;
+  const strip = media?.strip ?? DEFAULT_TRIP_STRIP;
   const includes = trip.includes?.length ? trip.includes : INCLUSIONS;
   const excursion = isExcursion(trip.slug);
   const showNew = excursion && isExcursionNew();
@@ -236,15 +240,15 @@ export default function TripDetail({
                 />
               </div>
               <div className="grid grid-cols-3 gap-3">
-                {["/images/gallery/happy-customer.jpg", "/images/boat/fishing-setup-01.jpg", "/images/boat/boat-exterior-04.jpg"].map((src) => (
+                {strip.map((item) => (
                   <Link
-                    key={src}
+                    key={item.src}
                     href="/gallery"
                     className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 group"
                   >
                     <Image
-                      src={src}
-                      alt="Bali fishing charter gallery photo"
+                      src={item.src}
+                      alt={item.alt}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 1024px) 33vw, 22vw"

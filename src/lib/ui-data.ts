@@ -13,9 +13,87 @@ export const TRIP_IMAGES: Record<string, string> = {
   "jigging-casting-6hr": "/images/boat/fishing-setup-01.jpg",
   "full-day": "/images/gallery/big-catch.jpg",
   "full-day-jigging-popping": "/images/gallery/big-catch-2.jpg",
-  "nusa-penida-snorkeling": "/images/boat/boat-exterior-05.jpg",
+  "nusa-penida-snorkeling": "/images/boat/boat-exterior-03.jpg",
   "nusa-lembongan-snorkeling": "/images/boat/boat-exterior-01.jpg",
 };
+
+export interface TripMediaItem {
+  src: string;
+  alt: string;
+  /** Used to guarantee a mix of exterior / interior / client shots. */
+  kind: "exterior" | "interior" | "clients";
+}
+
+export interface TripMedia {
+  main: string;
+  strip: TripMediaItem[];
+}
+
+/**
+ * Per-trip media override. Each excursion strip includes at least one
+ * exterior, one interior and one client photo.
+ */
+export const TRIP_MEDIA: Record<string, TripMedia> = {
+  "nusa-penida-snorkeling": {
+    main: "/images/boat/boat-exterior-03.jpg",
+    strip: [
+      {
+        src: "/images/boat/boat-exterior-06.jpg",
+        alt: "The Bountiful Bali bow heading out of Serangan harbor, Bali",
+        kind: "exterior",
+      },
+      {
+        src: "/images/boat/equipment-02.jpg",
+        alt: "Cabin interior with rods, reels and life jackets on board",
+        kind: "interior",
+      },
+      {
+        src: "/images/gallery/happy-group.jpg",
+        alt: "Happy guests after a Bali fishing trip",
+        kind: "clients",
+      },
+    ],
+  },
+  "nusa-lembongan-snorkeling": {
+    main: "/images/boat/boat-exterior-01.jpg",
+    strip: [
+      {
+        src: "/images/boat/boat-exterior-02.jpg",
+        alt: "The Bountiful Bali fishing charter boat in Serangan harbor",
+        kind: "exterior",
+      },
+      {
+        src: "/images/boat/fishing-setup-01.jpg",
+        alt: "Cushioned seating and fishing station on the deck",
+        kind: "interior",
+      },
+      {
+        src: "/images/gallery/happy-customer.jpg",
+        alt: "Guest holding a fresh catch on a Bali fishing charter",
+        kind: "clients",
+      },
+    ],
+  },
+};
+
+/** Fallback strip for standard fishing trips — one of each category. */
+export const DEFAULT_TRIP_STRIP: TripMediaItem[] = [
+  {
+    src: "/images/gallery/happy-customer.jpg",
+    alt: "Guest holding a fresh catch on a Bali fishing charter",
+    kind: "clients",
+  },
+  {
+    src: "/images/boat/fishing-setup-01.jpg",
+    alt: "Cushioned seating and fishing station on the deck",
+    kind: "interior",
+  },
+  {
+    src: "/images/boat/boat-exterior-04.jpg",
+    alt: "The Bountiful Bali fishing charter boat in Serangan harbor",
+    kind: "exterior",
+  },
+];
 
 export const TRIP_IMAGE_FALLBACK = "/images/gallery/big-catch.jpg";
 

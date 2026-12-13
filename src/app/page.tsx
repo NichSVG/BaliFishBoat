@@ -137,23 +137,25 @@ export default async function HomePage() {
                   )}
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl tracking-tight mb-3">
-                  {featuredExcursion.name}
+                  Island Fishing &amp; Snorkeling Excursions
                 </h2>
                 <p className="text-white/85 leading-relaxed mb-6 max-w-lg">
-                  {featuredExcursion.description}
+                  Two islands to choose from — Nusa Penida for big-current sportfishing and
+                  manta rays, or Nusa Lembongan for calmer reef fishing and turtle reefs. Both
+                  include snorkeling gear, lunch and hotel pickup.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href="/excursions"
                     className="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary-950 hover:bg-sand-100 transition-colors"
                   >
-                    Explore the Excursion
+                    Compare Both Excursions
                   </Link>
                   <Link
                     href={`/excursions/${featuredExcursion.slug}`}
                     className="inline-flex items-center rounded-full border-2 border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
                   >
-                    {`${featuredExcursion.durationHours}h · $${featuredExcursion.priceUsd}`}
+                    {`${featuredExcursion.name.replace(" Fishing & Snorkeling", "")} · ${featuredExcursion.durationHours}h · $${featuredExcursion.priceUsd}`}
                   </Link>
                 </div>
               </div>

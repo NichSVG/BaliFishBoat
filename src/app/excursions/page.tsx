@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fish, Waves, MapPin } from "lucide-react";
+import { Fish, Waves } from "lucide-react";
 import TripCard from "@/components/TripCard";
 import Reveal from "@/components/Reveal";
 import { getTripPackages } from "@/lib/data";
 import { splitTrips, isExcursionNew } from "@/lib/trip-categories";
+import { EXCURSION_GUIDES } from "@/lib/excursion-guides";
 import { SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/constants";
 
 export const revalidate = 60;
@@ -80,37 +81,72 @@ export default async function ExcursionsPage() {
         </div>
       )}
 
-      {/* What makes an excursion different */}
+      {/* Location comparison */}
       <div className="mt-16 lg:mt-20">
-        <h2 className="font-display text-2xl sm:text-3xl tracking-tight text-primary-950 mb-6">
-          More Than a Fishing Trip
+        <h2 className="font-display text-2xl sm:text-3xl tracking-tight text-primary-950 mb-2">
+          Two Islands, Two Different Days
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {[
-            {
-              icon: Fish,
-              title: "Fish the drop-offs",
-              desc: "Troll and bottom-fish the deep water around Nusa Penida for tuna, mahi mahi and trevally.",
-            },
-            {
-              icon: Waves,
-              title: "Snorkel the reefs",
-              desc: "Anchor over clear reef and swim with the snorkeling gear and guide included in the trip.",
-            },
-            {
-              icon: MapPin,
-              title: "Island crossing",
-              desc: "The full day is built around the crossing to Nusa Penida and Nusa Lembongan — hotel pickup included.",
-            },
-          ].map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="rounded-2xl bg-white border border-slate-100 shadow-card p-6">
-              <div className="w-12 h-12 rounded-full bg-seafoam-100 flex items-center justify-center mb-4">
-                <Icon className="h-6 w-6 text-primary-700" />
+        <p className="text-slate-600 mb-8 max-w-2xl">
+          Both trips leave from Serangan with fishing and snorkeling included — the island you
+          choose changes the water, the species and the snorkeling.
+        </p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {excursions.map((trip) => {
+            const guide = EXCURSION_GUIDES[trip.slug];
+            if (!guide) return null;
+            return (
+              <div key={trip.slug} className="flex flex-col rounded-2xl bg-white border border-slate-100 shadow-card p-6 lg:p-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary-600 mb-2">
+                  {guide.island}
+                </p>
+                <h3 className="font-display text-2xl text-primary-950 mb-1">{trip.name}</h3>
+                <p className="text-xs text-slate-500 mb-4">
+                  {trip.durationHours}h · ${trip.priceUsd} per boat · up to {trip.maxGuestsIncluded} guests
+                </p>
+                <p className="text-sm text-slate-600 leading-relaxed mb-5">{guide.specialty}</p>
+
+                <div className="mb-5">
+                  <h4 className="flex items-center gap-1.5 text-sm font-semibold text-primary-950 mb-2">
+                    <Fish className="h-4 w-4 text-gold-500" /> Popular catches
+                  </h4>
+                  <div className="flex flex-wrap gap-1.5">
+                    {guide.popularCatches.slice(0, 6).map((fish) => (
+                      <span
+                        key={fish}
+                        className="rounded-full bg-primary-50 border border-primary-100 px-2.5 py-1 text-xs font-medium text-primary-800"
+                      >
+                        {fish}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mb-5">
+                  <h4 className="flex items-center gap-1.5 text-sm font-semibold text-primary-950 mb-2">
+                    <Waves className="h-4 w-4 text-primary-600" /> Popular snorkeling spots
+                  </h4>
+                  <ul className="space-y-1.5">
+                    {guide.snorkelSpots.map((spot) => (
+                      <li key={spot.name} className="text-sm text-slate-600">
+                        <span className="font-medium text-primary-950">{spot.name}</span> — {spot.note}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="text-xs text-slate-500 mb-5">
+                  <span className="font-semibold text-primary-950">Best for:</span> {guide.bestFor}
+                </p>
+
+                <Link
+                  href={`/excursions/${trip.slug}`}
+                  className="mt-auto inline-flex items-center justify-center rounded-full bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-800 transition-colors"
+                >
+                  See the {guide.island} trip →
+                </Link>
               </div>
-              <h3 className="font-semibold text-primary-950 mb-1">{title}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{desc}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

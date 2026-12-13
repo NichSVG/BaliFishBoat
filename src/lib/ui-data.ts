@@ -14,6 +14,7 @@ export const TRIP_IMAGES: Record<string, string> = {
   "full-day": "/images/gallery/big-catch.jpg",
   "full-day-jigging-popping": "/images/gallery/big-catch-2.jpg",
   "nusa-penida-snorkeling": "/images/boat/boat-exterior-05.jpg",
+  "nusa-lembongan-snorkeling": "/images/boat/boat-exterior-01.jpg",
 };
 
 export const TRIP_IMAGE_FALLBACK = "/images/gallery/big-catch.jpg";
@@ -106,6 +107,7 @@ export const TRIP_BAR_INFO: Record<string, { price: number; hours: number }> = {
   "full-day": { price: 750, hours: 8 },
   "full-day-jigging-popping": { price: 800, hours: 8 },
   "nusa-penida-snorkeling": { price: 900, hours: 8 },
+  "nusa-lembongan-snorkeling": { price: 900, hours: 8 },
 };
 
 /** Announcement bar under header (set false to hide). */

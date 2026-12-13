@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Clock, Sunrise, Users, Banknote, Check, Star, ShieldCheck, MessageCircle,
-  Car, Fish, ChevronRight,
+  Car, Fish, ChevronRight, Waves,
 } from "lucide-react";
 import { INCLUSIONS, WHATSAPP_LINK, TARGET_SPECIES, TECHNIQUES } from "@/lib/constants";
 import { TRIP_IMAGES, TRIP_IMAGE_FALLBACK, BLUR_PLACEHOLDER } from "@/lib/ui-data";
@@ -13,6 +13,7 @@ import Reveal from "@/components/Reveal";
 import { generateTripProductSchema, generateBreadcrumbSchema } from "@/lib/structured-data";
 import { getBlogImage } from "@/lib/blogImages";
 import { isExcursion, isExcursionNew } from "@/lib/trip-categories";
+import { EXCURSION_GUIDES } from "@/lib/excursion-guides";
 import type { TripPackage, BlogPostPreview } from "@/types/charter";
 
 interface TripDetailProps {
@@ -150,7 +151,10 @@ export default function TripDetail({
 }: TripDetailProps) {
   const image = TRIP_IMAGES[trip.slug] ?? TRIP_IMAGE_FALLBACK;
   const includes = trip.includes?.length ? trip.includes : INCLUSIONS;
-  const showNew = isExcursion(trip.slug) && isExcursionNew();
+  const excursion = isExcursion(trip.slug);
+  const showNew = excursion && isExcursionNew();
+  const guide = excursion ? EXCURSION_GUIDES[trip.slug] : undefined;
+  const catchList = guide?.popularCatches?.length ? guide.popularCatches : species;
 
   const productSchema = generateTripProductSchema(trip);
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -256,6 +260,54 @@ export default function TripDetail({
           {/* Description */}
           <p className="text-[15px] text-slate-700 leading-relaxed max-w-prose mb-10">{trip.description}</p>
 
+          {/* Location guide — excursions only */}
+          {guide && (
+            <div className="rounded-2xl border border-primary-100 bg-seafoam-50 p-6 lg:p-7 mb-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary-600 mb-2">
+                Location Guide · {guide.island}
+              </p>
+              <h2 className="font-display text-2xl text-primary-950 mb-3">
+                Fishing &amp; Snorkeling {guide.island}
+              </h2>
+              <p className="text-[15px] text-slate-700 leading-relaxed max-w-prose mb-5">
+                {guide.specialty}
+              </p>
+
+              <p className="text-sm text-slate-700 mb-5">
+                <span className="font-semibold text-primary-950">Best for:</span> {guide.bestFor}
+              </p>
+
+              <div className="mb-6">
+                <h3 className="text-sm font-semibold text-primary-950 mb-2">Marine life you may see</h3>
+                <div className="flex flex-wrap gap-2">
+                  {guide.marineLife.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full bg-white border border-primary-100 px-3 py-1 text-xs font-medium text-primary-800"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold text-primary-950 mb-3">Popular snorkeling spots</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {guide.snorkelSpots.map((spot) => (
+                    <div key={spot.name} className="rounded-xl bg-white border border-slate-100 shadow-card p-4">
+                      <p className="flex items-center gap-1.5 text-sm font-semibold text-primary-950">
+                        <Waves className="h-4 w-4 text-primary-600 flex-shrink-0" />
+                        {spot.name}
+                      </p>
+                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">{spot.note}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* At a glance */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
             {[
@@ -300,9 +352,11 @@ export default function TripDetail({
           {/* Species & techniques */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-10">
             <div>
-              <h2 className="font-display text-xl text-primary-950 mb-4">What You Can Catch</h2>
+              <h2 className="font-display text-xl text-primary-950 mb-4">
+                {guide ? `Popular Catches Around ${guide.island}` : "What You Can Catch"}
+              </h2>
               <div className="flex flex-wrap gap-2">
-                {species.map((s) => (
+                {catchList.map((s) => (
                   <span key={s} className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-100 shadow-card px-3.5 py-1.5 text-sm font-medium text-primary-950">
                     <Fish className="h-3.5 w-3.5 text-gold-500" />
                     {s}

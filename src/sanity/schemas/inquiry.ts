@@ -36,6 +36,7 @@ export default defineType({
           { title: "Full Day Trip", value: "full-day" },
           { title: "Full Day Trip – Jigging and Popping", value: "full-day-jigging-popping" },
           { title: "Nusa Penida Fishing & Snorkeling", value: "nusa-penida-snorkeling" },
+          { title: "Nusa Lembongan Fishing & Snorkeling", value: "nusa-lembongan-snorkeling" },
         ],
       },
       validation: (rule) => rule.required(),

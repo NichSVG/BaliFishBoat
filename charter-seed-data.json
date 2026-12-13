@@ -154,7 +154,28 @@
         "Guests keep their catch",
         "Free cancellation up to 30 days before the trip"
       ],
-      "description": "A full-day private excursion across the Badung Strait to Nusa Penida and Nusa Lembongan — troll the drop-offs for tuna and mahi mahi, then anchor over a reef to snorkel. The whole boat is yours for the day, with snorkeling gear, lunch and hotel pickup included."
+      "description": "A full-day private excursion to Nusa Penida — pop and jig the steep drop-offs for giant trevally, dogtooth and yellowfin tuna, then snorkel manta-ray cleaning stations and coral bays. Snorkeling gear, lunch and hotel pickup included."
+    },
+    {
+      "slug": "nusa-lembongan-snorkeling",
+      "name": "Nusa Lembongan Fishing & Snorkeling",
+      "durationHours": 8,
+      "startTime": "07:00",
+      "bookingType": "private",
+      "maxGuestsIncluded": 4,
+      "extraGuestPriceUsd": 50,
+      "priceUsd": 900,
+      "pricingUnit": "per boat",
+      "includes": [
+        "Fishing license",
+        "Hotel/villa pickup",
+        "Snorkeling gear & guide",
+        "Drinks and snacks",
+        "Lunch on board",
+        "Guests keep their catch",
+        "Free cancellation up to 30 days before the trip"
+      ],
+      "description": "A calmer full-day private excursion to Nusa Lembongan — fish the reef edges and Lembongan Strait for trevally, tuna and reef species, then snorkel coral gardens, mangroves and turtle reefs. Snorkeling gear, lunch and hotel pickup included."
     }
   ],
   "includedAsStandard": [

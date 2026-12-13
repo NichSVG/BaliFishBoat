@@ -4,7 +4,7 @@ import type { TripPackage } from "@/types/charter";
  * Trips classified as excursions (fishing + snorkeling island trips) rather
  * than standard fishing charters. Add new excursion slugs here.
  */
-export const EXCURSION_SLUGS = ["nusa-penida-snorkeling"] as const;
+export const EXCURSION_SLUGS = ["nusa-penida-snorkeling", "nusa-lembongan-snorkeling"] as const;
 
 export function isExcursion(slug: string): boolean {
   return (EXCURSION_SLUGS as readonly string[]).includes(slug);

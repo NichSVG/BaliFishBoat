@@ -86,7 +86,7 @@ export default function Footer() {
                   href="/excursions"
                   className="inline-flex items-center gap-1.5 text-gold-400 hover:text-gold-300 font-semibold transition-colors"
                 >
-                  Nusa Penida Excursion →
+                  Nusa Islands Excursions →
                 </Link>
               </li>
               <li>

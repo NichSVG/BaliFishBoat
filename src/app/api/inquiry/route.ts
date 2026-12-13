@@ -48,6 +48,7 @@ export async function POST(req: Request) {
       "full-day": "Full Day Trip",
       "full-day-jigging-popping": "Full Day Trip – Jigging and Popping",
       "nusa-penida-snorkeling": "Nusa Penida Fishing & Snorkeling",
+      "nusa-lembongan-snorkeling": "Nusa Lembongan Fishing & Snorkeling",
     };
 
     const text = `NEW BOOKING INQUIRY
